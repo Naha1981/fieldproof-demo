@@ -135,7 +135,7 @@ function analyse(text){
   chk('bhid','Borehole identified with depth',!ev.borehole||ev.borehole.depth==null||!ev.borehole.id,{sev:'warn',title:'Borehole ID or depth missing',detail:'Borehole line is missing or lacks an ID or "depth N m".',lines:ev.borehole?[ev.borehole.l]:[]});
   const bd=ev.borehole&&ev.borehole.depth;
   chk('casing','Casing entry certain',ev.casing&&ev.casing.uncertain,{sev:'warn',title:'Casing entry marked uncertain',detail:'The technician marked the casing details with a question mark or similar. Confirm before reporting.',lines:ev.casing?[ev.casing.l]:[]});
-  chk('casingdepth','Casing no deeper than borehole',ev.casing&&ev.casing.depth!=null&&bd!=null&&ev.casing.depth>bd,{sev:'warn',title:'Casing deeper than borehole',detail:'Casing depth exceeds the recorded borehole depth.',lines:ev.casing?[ev.casing.l,ev.borehole.l]:[]});
+  chk('casingdepth','Casing no deeper than borehole',ev.casing&&ev.casing.depth!=null&&bd!=null&&ev.casing.depth>bd,{sev:'warn',title:'Casing deeper than borehole',detail:'Casing depth exceeds the recorded borehole depth.',lines:ev.casing?[ev.casing.l,ev.borehole&&ev.borehole.l].filter(Boolean):[]});
   const nr=ev.strikes.filter(s=>s.rate==null);
   chk('strikerate','Every water strike has a rate',nr.length>0,{sev:'warn',title:'Water strike without a recorded rate',detail:nr.map(s=>`Strike at ${s.depth} m has no rate recorded.`).join(' ')+' It will not be reported as a yield.',lines:[...new Set(nr.map(s=>s.l))]});
   const deep=ev.strikes.filter(s=>bd!=null&&s.depth>bd);
